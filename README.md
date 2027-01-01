@@ -23,7 +23,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 |---|---|
 | **Role** | Co-designed the workflow at iSchool as an Operations Specialist |
 | **Company** | iSchool, an EdTech company teaching coding to children: 500+ instructors, 500K+ learners and 3K+ daily sessions |
-| **Timeline** | Closed in October 2025 (the date is when the last task was done) |
+| **Timeline** | About a month from the first design to the workflow running with the teams, closed in October 2025 (the date is when the last task was done) |
 | **What it covers** | Issues routed to Moderation, Operations and Customer Support, with priority and SLA, plus an instructor session dashboard with WhatsApp reminders |
 | **Results** | Slack cut from about 1,500 channels to 6, and 80% faster response (from 5 minutes to 1) with 100% uptime |
 
