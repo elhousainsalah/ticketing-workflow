@@ -13,7 +13,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 
 ### Real project vs this demo
 
-- **Real project (iSchool):** routed issues for 500+ instructors and 500K+ learners across 3K+ daily sessions; Slack cut from about 1,500 channels to 6, and 80% faster response (from 5 minutes to 1) with 100% uptime.
+- **Real project (iSchool):** the ticket section was built into the company's in-house platform (instructor, learner and admin accounts) and routed issues for 500+ instructors and 500K+ learners across 3K+ daily sessions. Slack went from about 1,500 channels, roughly one per instructor, to 6 team channels, one of them shared with Customer Support to follow every ticket until it was solved. Response time became 80% faster (from 5 minutes to 1) with 100% uptime.
 - **This demo:** 60 made-up tickets, 7 issue categories, 3 teams and 20 sessions.
 
 
@@ -24,7 +24,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 | **Role** | Proposed the centralized workflow as an Operations Specialist, presented it to the technical team, and worked with them through implementation and adoption |
 | **Company** | iSchool, an EdTech company teaching coding to children: 500+ instructors, 500K+ learners and 3K+ daily sessions |
 | **Timeline** | About a month from the first design to the workflow running with the teams, closed in October 2025 (the date is when the last task was done) |
-| **What it covers** | Issues routed to Moderation, Operations and Customer Support, with priority and SLA, plus an instructor session dashboard with WhatsApp reminders |
+| **What it covers** | Issues routed to Moderation, Operations and Customer Support, with priority and SLA, plus a dashboard where each instructor sees all their sessions and gets a WhatsApp reminder for every session added |
 | **Results** | Slack cut from about 1,500 channels to 6, and 80% faster response (from 5 minutes to 1) with 100% uptime |
 
 ## Contents
