@@ -21,7 +21,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 
 | | |
 |---|---|
-| **Role** | Co-designed the workflow at iSchool as an Operations Specialist |
+| **Role** | Proposed the centralized workflow as an Operations Specialist, presented it to the technical team, and worked with them through implementation and adoption |
 | **Company** | iSchool, an EdTech company teaching coding to children: 500+ instructors, 500K+ learners and 3K+ daily sessions |
 | **Timeline** | About a month from the first design to the workflow running with the teams, closed in October 2025 (the date is when the last task was done) |
 | **What it covers** | Issues routed to Moderation, Operations and Customer Support, with priority and SLA, plus an instructor session dashboard with WhatsApp reminders |
