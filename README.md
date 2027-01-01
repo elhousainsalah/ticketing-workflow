@@ -11,6 +11,11 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+### Real project vs this demo
+
+- **Real project (iSchool):** routed issues for 500+ instructors and 500K+ learners across 3K+ daily sessions; Slack cut from about 1,500 channels to 6, and 80% faster response (from 5 minutes to 1) with 100% uptime.
+- **This demo:** 60 made-up tickets, 7 issue categories, 3 teams and 20 sessions.
+
 ## Contents
 
 [Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
