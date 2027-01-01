@@ -12,7 +12,8 @@ Session issues came in through many Slack channels with no clear owner. The same
 - **Routing rules** assign each category to the right team (Moderation, Operations or Customer Support), with a priority and an SLA in hours.
 - Resolution time and **SLA met / breached** are calculated automatically when a ticket is closed.
 - A **team dashboard** shows open tickets, SLA performance and average resolution time per team.
-- A **session reminders** tab prepares the reminder message for each instructor before their session.
+- Issue channels were **consolidated into a few team channels**, so each team sees only its own tickets.
+- An **instructor session dashboard** prepares a reminder for each instructor before their session, sent to them on WhatsApp.
 
 ## Workflow
 ```mermaid
