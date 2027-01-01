@@ -13,7 +13,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
 ## The problem it solved
 
@@ -54,10 +54,10 @@ flowchart LR
 
 | Tab / File | What it holds |
 |---|---|
-| Team_Dashboard | Tickets, open tickets, SLA met % and average resolution per team |
-| Routing_Rules | Each issue category with its team, priority and SLA in hours |
 | Tickets | The ticket log with automatic routing and SLA result |
+| Routing_Rules | Each issue category with its team, priority and SLA in hours |
 | Session_Reminders | A reminder message per instructor session and whether it was sent |
+| Team_Dashboard | Tickets, open tickets, SLA met % and average resolution per team |
 
 ## Preview
 
@@ -68,6 +68,40 @@ flowchart LR
 **Ticket log with automatic team, priority, SLA and result**
 
 <img src="assets/tickets.png" alt="Ticket log with automatic team, priority, SLA and result" width="100%">
+
+## Walkthrough: every tab in order
+
+The same order the work is done in. All data is made up.
+
+**1. Tickets**
+
+Every issue logged with who reported it and the category. The team, priority and SLA fill in by themselves from the routing rules, and the SLA result shows Met, Breached or Pending.
+
+<img src="assets/walkthrough/01-tickets.png" alt="1. Tickets" width="100%">
+
+**Issue category dropdown**
+
+The list comes straight from the Routing rules tab, so a new category only has to be added once.
+
+<img src="assets/walkthrough/01b-issue-category-dropdown.png" alt="Issue category dropdown" width="100%">
+
+**2. Routing rules**
+
+Each issue category with its team, priority and SLA in hours.
+
+<img src="assets/walkthrough/02-routing-rules.png" alt="2. Routing rules" width="100%">
+
+**3. Session reminders**
+
+Upcoming sessions with the reminder message built automatically and its status, Sent or Not sent.
+
+<img src="assets/walkthrough/03-session-reminders.png" alt="3. Session reminders" width="100%">
+
+**4. Team dashboard**
+
+Tickets per team, still open, SLA met and breached, SLA met %, and average resolution time.
+
+<img src="assets/walkthrough/04-team-dashboard.png" alt="4. Team dashboard" width="100%">
 
 ## How I built it
 
