@@ -14,8 +14,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 ### Real project vs this demo
 
 - **Real project (iSchool):** the ticket section was built into the company's in-house platform (instructor, learner and admin accounts) and routed issues for 500+ instructors and 500K+ learners across 3K+ daily sessions. Slack went from about 1,500 channels, roughly one per instructor, to 6 team channels, one of them shared with Customer Support to follow every ticket until it was solved. Response time became 80% faster (from 5 minutes to 1) with 100% uptime.
-- **This demo:** 60 made-up tickets, 7 issue categories, 3 teams and 20 sessions.
-
+- **This demo:** 100 made-up tickets, 10 issue categories, 3 teams and 50 sessions for 10 instructors.
 
 ### Project details
 
@@ -29,21 +28,58 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 
 ## Contents
 
-[Problem](#the-problem-it-solved) · [Before and after](#before-and-after) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
 
-## The problem it solved
+## The problem
 
-- Session issues came in through many Slack channels with no clear owner.
-- The same issue could be handled twice or not at all.
-- There was no way to measure response and resolution times.
+Session issues for 500+ instructors and 500K+ learners across 3K+ daily sessions arrived through about 1,500 Slack channels, roughly one per instructor. No issue had a clear owner, so some were handled twice, some not at all, and nobody could measure how fast problems were solved.
 
-## Before and after
+## Questions this project answers
 
-| Before | After |
-|---|---|
-| Issues arrived in many Slack channels with no owner. | Every issue has one owner, a priority and an SLA. |
-| The same issue handled twice or not at all. | Breached tickets are visible at once. |
-| No measure of response time. | Team performance measured week by week. |
+1. Which team owns each type of issue?
+2. How urgent is each issue, and by when must it be solved?
+3. Which tickets are still open, and which missed their deadline?
+4. How fast does each team resolve its tickets?
+5. How do instructors stay on top of every session they teach?
+
+## How each question is answered
+
+### 1. Which team owns each type of issue?
+
+Every issue category is mapped once to one team: Moderation, Operations or Customer Support. When a ticket is logged, the team fills in by itself from the routing rules.
+
+- **Real project:** Slack went from about 1,500 channels to 6 team channels, one of them shared with Customer Support to follow every ticket.
+- **This demo:** 10 categories routed to 3 teams.
+- **Where in the sheet:** `Routing_Rules` · `Tickets`
+
+### 2. How urgent is each issue, and by when must it be solved?
+
+Each category carries a priority and an SLA in hours, from 30 minutes for an absent instructor (Critical) to 48 hours for a missing recording (Low).
+
+- **This demo:** 1 Critical, 4 High, 4 Medium and 1 Low category.
+- **Where in the sheet:** `Routing_Rules`
+
+### 3. Which tickets are still open, and which missed their deadline?
+
+Resolution time is worked out from the open and close times and compared with the SLA, so every ticket shows Met, Breached or Pending, each in its own colour.
+
+- **This demo:** 100 tickets, 19 still open, 49 met the SLA and 32 breached it.
+- **Where in the sheet:** `Tickets`
+
+### 4. How fast does each team resolve its tickets?
+
+The dashboard counts tickets, open tickets, SLA met and breached, SLA met % and average resolution hours for each team and for all teams.
+
+- **Real project:** response became 80% faster (from 5 minutes to 1) with 100% uptime.
+- **This demo:** SLA met 60% overall, average resolution 7.6 hours, Customer Support best at 67%.
+- **Where in the sheet:** `Team_Dashboard`
+
+### 5. How do instructors stay on top of every session they teach?
+
+Each session gets a reminder message built by formula, with a Sent or Not sent status. In the real project, each instructor saw all their sessions on a dashboard and got a WhatsApp reminder for every session added.
+
+- **This demo:** 50 sessions for 10 instructors, 32 reminders sent and 18 still to send.
+- **Where in the sheet:** `Session_Reminders`
 
 ## Results
 
@@ -132,12 +168,6 @@ Tickets per team, still open, SLA met and breached, SLA met %, and average resol
 | **7** | Added an instructor session dashboard that prepares a reminder for each session, sent on WhatsApp | Google Sheets, WhatsApp |
 | **8** | Presented the workflow to the technical team and worked with them through rollout | Presentation, follow-up |
 
-## Outcome
-
-- Every issue has one owner and a deadline.
-- Breached tickets show in red, so late work is visible at once.
-- Each team's performance can be measured week by week.
-
 ## Key formulas
 
 ```
@@ -152,7 +182,11 @@ SLA result          =IF(J2="","Pending",IF(J2<=G2,"Met","Breached"))
 
 ## Try the sample
 
-Download [`sample/ticketing_workflow_sample.xlsx`](sample/ticketing_workflow_sample.xlsx): 60 tickets, 7 categories, 3 teams, 20 sessions.
+Download [`sample/ticketing_workflow_sample.xlsx`](sample/ticketing_workflow_sample.xlsx): 100 tickets, 10 categories, 3 teams and 50 sessions.
+
+## Keywords
+
+`ticketing system` · `help desk workflow` · `issue tracking` · `SLA tracking` · `incident routing` · `customer support operations` · `EdTech operations` · `Slack` · `workflow automation` · `Google Sheets`
 
 ## Skill this project added
 
