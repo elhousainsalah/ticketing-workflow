@@ -11,6 +11,9 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 > [!NOTE]
 > This is a demo rebuilt with **made-up data**. It shows how the real system was designed and built; no client or employer data is included.
 
+> [!TIP]
+> **Live dashboards:** [Sample dashboard](https://elhousainsalah.github.io/p/ticketing/) · [Try it yourself](https://elhousainsalah.github.io/p/ticketing/try.html) · [Google Sheet](https://docs.google.com/spreadsheets/d/1XKs-9JHJ9GdTDKCGoAJkdEBPuYZKzsDWjCwyupn3vEM/edit?usp=sharing) · [Make your own copy](https://docs.google.com/spreadsheets/d/1XKs-9JHJ9GdTDKCGoAJkdEBPuYZKzsDWjCwyupn3vEM/copy)
+
 ### Real project vs this demo
 
 - **Real project (iSchool):** the ticket section was built into the company's in-house platform (instructor, learner and admin accounts) and routed issues for 500+ instructors and 500K+ learners across 3K+ daily sessions. Slack went from about 1,500 channels, roughly one per instructor, to 6 team channels, one of them shared with Customer Support to follow every ticket until it was solved. Response time became 80% faster (from 5 minutes to 1) with 100% uptime.
@@ -28,7 +31,7 @@ A ticketing workflow that gives every session issue a category, sends it to the 
 
 ## Contents
 
-[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [Key formulas](#key-formulas) · [Try it](#try-the-sample)
+[Problem](#the-problem) · [Questions](#questions-this-project-answers) · [Answers](#how-each-question-is-answered) · [Results](#results) · [How it works](#how-it-works) · [Preview](#preview) · [Walkthrough](#walkthrough-every-tab-in-order) · [How I built it](#how-i-built-it) · [All formulas](#all-formulas) · [Try it](#try-it-yourself) · [Data](#data) · [Limits](#limits) · [What I learned](#what-i-learned)
 
 ## The problem
 
@@ -168,27 +171,62 @@ Tickets per team, still open, SLA met and breached, SLA met %, and average resol
 | **7** | Added an instructor session dashboard that prepares a reminder for each session, sent on WhatsApp | Google Sheets, WhatsApp |
 | **8** | Presented the workflow to the technical team and worked with them through rollout | Presentation, follow-up |
 
-## Key formulas
+## All formulas
 
-```
-Assigned team       =VLOOKUP(D2,Routing_Rules!$A:$D,2,FALSE)
-Resolution (hours)  =IF(I2="","",ROUND((I2-B2)*24,2))
-SLA result          =IF(J2="","Pending",IF(J2<=G2,"Met","Breached"))
-```
+Every formula in the sheet, in tab order. The same list is in the sheet's `Formulas` tab.
+
+| # | Tab | Column | Header | Formula | What it does |
+|:---:|---|:---:|---|---|---|
+| 1 | Tickets | E | Assigned Team | `=VLOOKUP(D2,Routing_Rules!$A:$D,2,FALSE)` | Brings the owning team for the issue category from Routing_Rules. |
+| 2 | Tickets | F | Priority | `=VLOOKUP(D2,Routing_Rules!$A:$D,3,FALSE)` | Brings the priority for the issue category. |
+| 3 | Tickets | G | SLA (hours) | `=VLOOKUP(D2,Routing_Rules!$A:$D,4,FALSE)` | Brings the SLA deadline in hours for the issue category. |
+| 4 | Tickets | J | Resolution (hours) | `=IF(I2="","",ROUND((I2-B2)*24,2))` | Close time - open time in hours; blank while the ticket is open. |
+| 5 | Tickets | K | SLA Result | `=IF(J2="","Pending",IF(J2<=G2,"Met","Breached"))` | Pending while open, Met if solved within the SLA, otherwise Breached. |
+| 6 | Session_Reminders | F | Reminder Message | `="Reminder: your session for "&C2&" starts at "&TEXT(D2,"hh:mm")&". Please join 10 minutes early."` | Builds the reminder text from the group and the session start time. |
+| 7 | Team_Dashboard | B | Total Tickets | `=COUNTIF(Tickets!E:E,A2)` | Counts the team's tickets. |
+| 8 | Team_Dashboard | C | Still Open | `=COUNTIFS(Tickets!E:E,A2,Tickets!H:H,"<>Closed")` | Counts the team's tickets that are not Closed. |
+| 9 | Team_Dashboard | D | SLA Met | `=COUNTIFS(Tickets!E:E,A2,Tickets!K:K,"Met")` | Counts the team's tickets solved within the SLA. |
+| 10 | Team_Dashboard | E | SLA Breached | `=COUNTIFS(Tickets!E:E,A2,Tickets!K:K,"Breached")` | Counts the team's tickets that missed the SLA. |
+| 11 | Team_Dashboard | F | SLA Met % | `=IF(D2+E2=0,0,D2/(D2+E2))` | Met / (met + breached). |
+| 12 | Team_Dashboard | G | Avg Resolution (hours) | `=IFERROR(AVERAGEIF(Tickets!E:E,A2,Tickets!J:J),0)` | Average resolution hours of the team's closed tickets. |
+| 13 | Team_Dashboard | Totals row | Totals | `=SUM(B2:B4)` | All-teams total for each column. |
 
 ## Tools used
 
 `Google Sheets` · `VLOOKUP` · `COUNTIFS / AVERAGEIF` · `Data validation dropdowns` · `Conditional formatting` · `Slack` · `WhatsApp`
 
-## Try the sample
+## Try it yourself
 
-Download [`sample/ticketing_workflow_sample.xlsx`](sample/ticketing_workflow_sample.xlsx): 100 tickets, 10 categories, 3 teams and 50 sessions.
+| | Link |
+|---|---|
+| Sample dashboard, with filters | [Open](https://elhousainsalah.github.io/p/ticketing/) |
+| Try it yourself: change the rules or edit the data and everything recalculates | [Open](https://elhousainsalah.github.io/p/ticketing/try.html) |
+| The Google Sheet, view only | [Open](https://docs.google.com/spreadsheets/d/1XKs-9JHJ9GdTDKCGoAJkdEBPuYZKzsDWjCwyupn3vEM/edit?usp=sharing) |
+| Your own editable copy of the sheet | [Make a copy](https://docs.google.com/spreadsheets/d/1XKs-9JHJ9GdTDKCGoAJkdEBPuYZKzsDWjCwyupn3vEM/copy) |
+| The sample as an Excel file | [Download](https://github.com/elhousainsalah/ticketing-workflow/raw/main/sample/ticketing_workflow_sample.xlsx) |
+
+## Data
+
+All data in this project is **made up for the demo**. No client or employer data is included.
+
+| Tab | What it holds |
+|---|---|
+| `Tickets` | 100 tickets, January 2026 |
+| `Routing_Rules` | 10 issue types, each with its team, priority and target hours |
+| `Session_Reminders` | 50 session reminders |
+| `Team_Dashboard` | 3 teams with open tickets, SLA met and average hours |
+
+## Limits
+
+- Routing looks up the issue type. A new kind of issue needs its own row in Routing_Rules.
+- SLA hours are counted on the clock, not in working hours.
+- The demo covers one month of tickets. A longer period would need a month filter on the dashboard.
 
 ## Keywords
 
 `ticketing system` · `help desk workflow` · `issue tracking` · `SLA tracking` · `incident routing` · `customer support operations` · `EdTech operations` · `Slack` · `workflow automation` · `Google Sheets`
 
-## Skill this project added
+## What I learned
 
 Designing a process, not only a sheet: categories, routing rules, SLAs and clear team ownership.
 
